@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= filename %> | E-Notebook</title>
+  <link rel="stylesheet" href="/styleSheet/style.css">
+  <link rel="stylesheet" href="/styleSheet/show.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-title">📝 E-Notebook</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <!-- <a href="/create">Add Note</a> -->
+      <a href="/edit/<%= filename %>.txt">Rename</a>
+    </div>
+  </nav>
+
+  <!-- Note Preview Section -->
+  <section class="preview-section">
+    <div class="preview-card">
+      <h1><%= filename %></h1>
+      <hr />
+      <p><%= filedata %></p>
+    </div>
+  </section>
+
+</body>
+</html>

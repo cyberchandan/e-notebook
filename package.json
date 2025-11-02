@@ -1,0 +1,16 @@
+{
+  "name": "notbook",
+  "version": "1.0.0",
+  "description": "a simple notebook that helps to track your basic needs user can perform CURED  operation on it",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "chandan kumar",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}

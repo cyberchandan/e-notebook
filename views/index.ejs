@@ -1,0 +1,111 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Notebook</title>
+  <link rel="stylesheet" href="/styleSheet/style.css">
+</head>
+<body>
+  <!-- Note Form -->
+  <!-- <form action="/create" method="post">
+    <div class="form-container">
+      <div class="form-group">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" placeholder="Enter title">
+      </div>
+  
+      <div class="form-group">
+        <label for="desc">Description:</label>
+        <textarea name="desc" id="desc" rows="5" placeholder="Enter description"></textarea>
+      </div>
+  
+      <button type="submit">Add Note</button>
+    </div>
+  </form> -->
+
+  <!-- Tasks Section -->
+  <!-- <div class="tasks">
+    <% if (files && files.length > 0) { %>
+      <% files.forEach(function(val) { %>
+        <div class="task-preview">
+          <h1><%= val.title %></h1>
+          <p><%= val.desc %></p>
+          <a href="./files/<%= val.title%>.txt">Read more</a>
+          <a href="./edit/<%= val.title%>.txt">Rename file</a>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <div class="task-preview">
+        <h3>No tasks yet.</h3>
+      </div>
+    <% } %>
+  </div> -->
+<!--   
+</body>
+</html> --> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Notebook</title>
+  <link rel="stylesheet" href="/styleSheet/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-title">📝 E-Notebook</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <!-- <a href="/create">Add Note</a> -->
+    </div>
+  </nav>
+
+  <!-- Note Form -->
+  <section class="form-section">
+    <form action="/create" method="post" class="note-form">
+      <h2>Add a New Note</h2>
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter title" required />
+      </div>
+
+      <div class="form-group">
+        <label for="desc">Description</label>
+        <textarea name="desc" id="desc" rows="5" placeholder="Enter description" required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Add Note</button>
+    </form>
+  </section>
+
+  <!-- Tasks Section -->
+  <section class="tasks-section">
+    <h2>Your Notes</h2>
+    <div class="tasks">
+      <% if (files && files.length > 0) { %>
+        <% files.forEach(function(val) { %>
+          <div class="task-card">
+            <h3><%= val.title %></h3>
+            <p><%= val.desc %></p>
+            <div class="task-actions">
+              <a href="./files/<%= val.title%>.txt" class="btn-outline">Read</a>
+              <a href="./edit/<%= val.title%>.txt" class="btn-outline">Rename</a>
+              <a href="/delete?filename=<%= val.title %>.txt" onclick="return confirm('Delete this note?')">Delete</a>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="no-tasks">
+          <p>No notes yet. Add your first one above!</p>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+</body>
+</html>
